@@ -1,0 +1,749 @@
+/* ============================================================
+   DMS Retail — Virtual Business Card
+   Modern, mobile-first design with glassmorphism & gradients
+   ============================================================ */
+
+:root {
+  --navy: #0b1f3a;
+  --navy-2: #132e55;
+  --gold: #c9a961;
+  --gold-2: #e7c87c;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --text: #14213d;
+  --muted: #5b6478;
+  --border: rgba(11, 31, 58, 0.08);
+  --shadow-sm: 0 2px 6px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.08);
+  --shadow-lg: 0 18px 50px rgba(11, 31, 58, 0.18);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --wa: #25d366;
+  --call: #2e7dff;
+  --mail: #ff7043;
+  --map: #ea4335;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #eadfbf33 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #0b1f3a10 0%, transparent 55%),
+    var(--bg);
+}
+
+img { max-width: 100%; display: block; }
+
+/* ------------------------------------------------------------
+   CARD SHELL
+   ------------------------------------------------------------ */
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+@media (min-width: 520px) {
+  body { padding: 32px 16px; }
+  .card {
+    border-radius: 28px;
+    min-height: auto;
+    margin: auto;
+  }
+}
+
+/* ------------------------------------------------------------
+   1. HERO / TOP
+   ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  padding: 40px 24px 32px;
+  text-align: center;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 300px at 20% 10%, #ffffff22 0%, transparent 60%),
+    radial-gradient(500px 300px at 100% 100%, #c9a96144 0%, transparent 60%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #1f3e73 100%);
+  z-index: -1;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, #ffffff14 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, #ffffff0f 1px, transparent 1.5px);
+  background-size: 40px 40px, 60px 60px;
+  opacity: 0.7;
+}
+
+.logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #f3ead4 100%);
+  padding: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25), inset 0 0 0 2px rgba(201,169,97,0.4);
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.logo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), #1f3e73);
+  color: var(--gold-2);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.brand {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #fff 0%, var(--gold-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  font-size: 14.5px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: #fff;
+  opacity: 0.96;
+}
+
+.sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  margin: 0 auto 18px;
+  max-width: 320px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* ------------------------------------------------------------
+   2. QUICK ACTIONS
+   ------------------------------------------------------------ */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 20px 18px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--border);
+}
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text);
+  background: #f8f6f1;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  border: 1px solid var(--border);
+}
+
+.qa:hover, .qa:active {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.qa-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.qa-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.qa-call .qa-icon { background: var(--call); }
+.qa-wa .qa-icon { background: var(--wa); }
+.qa-mail .qa-icon { background: var(--mail); }
+.qa-map .qa-icon { background: var(--map); }
+
+.qa-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------
+   SECTIONS
+   ------------------------------------------------------------ */
+.section {
+  padding: 24px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type { border-bottom: none; }
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(180deg, var(--gold), var(--navy));
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------
+   ABOUT
+   ------------------------------------------------------------ */
+.about p {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14.5px;
+}
+
+.about-usps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.about-usps li {
+  padding: 10px 12px;
+  background: #faf7ef;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--text);
+  position: relative;
+  padding-left: 34px;
+}
+
+.about-usps li::before {
+  content: "✓";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background: var(--navy);
+  color: var(--gold-2);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   PRODUCTS
+   ------------------------------------------------------------ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.product-card {
+  padding: 14px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf7ef 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(201,169,97,0.4);
+}
+
+.product-icon {
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.product-card h3 {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------
+   CTA BUTTONS
+   ------------------------------------------------------------ */
+.cta-section {
+  display: grid;
+  gap: 10px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  width: 100%;
+}
+
+.cta-btn.primary {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(11, 31, 58, 0.25);
+}
+
+.cta-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(11, 31, 58, 0.3);
+}
+
+.cta-btn.secondary {
+  background: #f8f6f1;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.cta-btn.secondary:hover {
+  background: #f0ebdc;
+}
+
+.cta-btn.full { width: 100%; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ------------------------------------------------------------
+   TESTIMONIALS (horizontal scroll)
+   ------------------------------------------------------------ */
+.testi-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  margin: 0 -22px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.testi-scroll::-webkit-scrollbar { display: none; }
+.testi-scroll { scrollbar-width: none; }
+
+.testi {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+  background: linear-gradient(135deg, #faf7ef 0%, #fff 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin: 0;
+  position: relative;
+}
+
+.testi::before {
+  content: "\201C";
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+.testi blockquote {
+  margin: 0 0 8px;
+  padding-top: 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  font-style: italic;
+}
+
+.testi figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   SOCIALS
+   ------------------------------------------------------------ */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 6px;
+  background: #f8f6f1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.social:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: #fff;
+}
+
+.social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social .social-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.social .meesho-logo,
+.social .amazon-logo,
+.social .indiamart-logo {
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------
+   ACTIONS (save/share/qr)
+   ------------------------------------------------------------ */
+.actions-section {
+  background: linear-gradient(180deg, #faf7ef 0%, #f6f4ef 100%);
+}
+
+/* ------------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------------ */
+.footer {
+  padding: 22px 22px 36px;
+  text-align: center;
+  background: var(--navy);
+  color: #cfd4dd;
+}
+
+.footer .address {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+  color: #e7eaf1;
+}
+
+.footer .copy {
+  font-size: 11px;
+  margin: 0;
+  color: #9aa3b4;
+  letter-spacing: 0.3px;
+}
+
+/* ------------------------------------------------------------
+   MODAL (QR)
+   ------------------------------------------------------------ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 58, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-inner {
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.94);
+  transition: transform 0.2s ease;
+}
+
+.modal.open .modal-inner { transform: scale(1); }
+
+.modal-inner h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.modal-close:hover { color: var(--navy); }
+
+.qr-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+}
+
+.qr-image canvas, .qr-image img {
+  width: 100%;
+  height: auto;
+  max-width: 260px;
+  border-radius: 8px;
+}
+
+.qr-url {
+  font-size: 11.5px;
+  color: var(--muted);
+  word-break: break-all;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+   TOAST
+   ------------------------------------------------------------ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 360px) {
+  .hero { padding: 32px 18px 28px; }
+  .brand { font-size: 26px; }
+  .quick-actions { gap: 8px; padding: 16px 12px; }
+  .qa { padding: 10px 4px; }
+  .qa-icon { width: 36px; height: 36px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .social-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .logo-wrap, .dot { animation: none; }
+  * { transition: none !important; }
+}
+
+/* Dark mode (optional auto-respect) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1526;
+    --surface: #0f1d33;
+    --text: #eef2f8;
+    --muted: #9aa5b8;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #c9a96122 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #1f3e7355 0%, transparent 55%),
+      var(--bg);
+  }
+
+  .qa, .social, .about-usps li {
+    background: #132a4a;
+  }
+
+  .qa-label, .social { color: var(--text); }
+  .product-card { background: linear-gradient(180deg, #132a4a 0%, #0f2340 100%); }
+  .product-card h3 { color: var(--gold-2); }
+  .cta-btn.secondary { background: #132a4a; color: var(--gold-2); }
+  .testi { background: linear-gradient(135deg, #132a4a 0%, #0f2340 100%); }
+  .actions-section { background: linear-gradient(180deg, #0f1d33 0%, #0a1526 100%); }
+  .modal-inner { background: #132a4a; }
+  .modal-inner h3 { color: var(--gold-2); }
+}

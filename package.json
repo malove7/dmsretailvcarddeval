@@ -1,0 +1,21 @@
+{
+  "name": "dms-retail-vbc",
+  "version": "1.0.0",
+  "description": "Virtual Business Card for DMS Retail — Wholesale Organza, Potli & Jute Bags (Ahmedabad, India).",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "build": "echo 'Static site — nothing to build.'"
+  },
+  "keywords": [
+    "vbc",
+    "virtual-business-card",
+    "dms-retail",
+    "wholesale",
+    "bags",
+    "vcard"
+  ],
+  "author": "DMS Retail",
+  "license": "MIT"
+}
